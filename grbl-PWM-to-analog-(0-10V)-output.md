@@ -1,13 +1,11 @@
 # Initial situation
-In order to prepare my CNC setup for a mill motor (AMB 1050 FME-1 DI), which comes with a analog input for speed of rotation, I tested a chinese PWM to analog converter in conjunction with grbl.
-Especially I was interested in its output behavior, such as linearity and voltage range and calibration.
+In order to prepare my CNC setup for a mill motor (AMB 1050 FME-1 DI), which comes with an analog input to control the speed of rotation, I tested a chinese PWM to analog converter board in conjunction with grbl.
+Especially I was interested in its output behavior, such as linearity and voltage range and calibration options.
 The initial situation is shown in the following image. It shows the mill's spindle speed over the analog input voltage. Basically this is the goal to achieve.
 [[images/amb_spindle_speed.png]]
-
 In my test setup, I configured my Arduino running grbl to
 * $30=255 Max spindle speed, RPM
 * $31=0   Min spindle speed, RPM
-
 to have a direct match between spindle speed setting via g-code (e.g. "S127") and the PWM register value.
 Note: You may need to enable the spindle/PWM output via "M3" command.
 # Block Diagram
@@ -27,10 +25,10 @@ To check the non-linearity is not caused by the duty cycle of the PWM signal, a 
 Linearity is fine within the range of 5..240.
 [[images/scope_pwm_signal.png]]
 # Conclusion
-* Linearity is fine within the range of 5..240.
-* Non-linearity at th elower end fit well, the need of the MAB mill motor input, in order to get it started for low RPM values.
+* A minimum input voltage of 14V is required to reach 10V output voltage.
+* Linearity is fine within PWM range of "5..240".
+* Non-linearity at the lower end fits well to the need of my mill motor input, in order to get it started for low RPM values.
 * Calibration to match 9V at S255 to match the spindle's max RPM of 25000RPM needs to be investigated...
 # Workbench Impression
 My workbench ;-)
 [[images/workbench.jpg]]
-
