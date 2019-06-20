@@ -1,5 +1,5 @@
 # Initial situation
-In order to prepare my CNC setup for an AMB mill motor (FME 1050 DI), which comes with a analog input for speed of rotation, I tested a chinese PWM to analog converter in conjunction with grbl.
+In order to prepare my CNC setup for a mill motor (AMB 1050 FME-1 DI), which comes with a analog input for speed of rotation, I tested a chinese PWM to analog converter in conjunction with grbl.
 Especially I was interested in its output behavior, such as linearity and voltage range and calibration.
 The initial situation is shown in the following image. It shows the mill's spindle speed over the analog input voltage. Basically this is the goal to achieve.
 [[images/amb_spindle_speed.png]]
